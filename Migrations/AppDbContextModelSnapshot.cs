@@ -34,6 +34,9 @@ namespace Library_management_system.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("BookStatus")
+                        .HasColumnType("int");
+
                     b.Property<int>("CopiesAvailable")
                         .HasColumnType("int");
 
@@ -116,8 +119,8 @@ namespace Library_management_system.Migrations
                     b.Property<DateTime?>("UpdatedOn")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("UserType")
-                        .HasColumnType("int");
+                    b.Property<byte>("UserType")
+                        .HasColumnType("tinyint");
 
                     b.Property<string>("Username")
                         .IsRequired()

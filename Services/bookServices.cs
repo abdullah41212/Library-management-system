@@ -22,7 +22,7 @@ namespace Library_management_system.Services
 
 
         public async Task<List<UpdateBookDTO>> GetAllBooks() {
-            var books = await _context.Books.Select(b=> new UpdateBookDTO { 
+            var books = await _context.Books.Where(b => b.BookStatus != (int)BookStatuses.deleted).Select(b=> new UpdateBookDTO { 
             id=b.Id,
             Title=b.Title,
             Author=b.Author,
@@ -43,7 +43,8 @@ namespace Library_management_system.Services
                 ISBN = dto.ISBN,
                 CopiesAvailable = dto.CopiesAvailable,
                 CopiesTotal = dto.CopiesTotal,
-                Author = dto.Author
+                Author = dto.Author,
+                BookStatus = (int)BookStatuses.active
             };
             var result = await _context.Books.AddAsync(book);
             await _context.SaveChangesAsync();
@@ -98,7 +99,7 @@ namespace Library_management_system.Services
         }
         public async Task<Loans> LoanBook(LoanBookDTO dto,int userId )
         {
-            var book = await _context.Books.FirstOrDefaultAsync(id => id.Id == dto.BookId);
+            var book = await _context.Books.FirstOrDefaultAsync(id => id.Id == dto.BookId && id.BookStatus != (int)BookStatuses.deleted);
 
             if (book == null)
             {

@@ -39,7 +39,7 @@ namespace Library_management_system.Services
             var user = new Users
             {
                 Username = dto.Username,
-                Email = dto.Email,
+                Email = email,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
                 UserType = dto.UserType
             };

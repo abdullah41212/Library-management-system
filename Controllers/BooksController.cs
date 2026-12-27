@@ -103,10 +103,10 @@ namespace Library_management_system.Controllers
         {
             try
             {
-                var result = await DeleteBook(id);
+                await _bookService.DeleteBook(id);
                 return Ok(new Response
                 {
-                    Data = result,
+                    Data = null,
                     ResponseCode = 200,
                     Success = true,
                 });

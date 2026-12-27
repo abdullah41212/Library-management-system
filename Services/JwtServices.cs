@@ -17,7 +17,9 @@ namespace Library_management_system.Services
             var claims = new List<Claim> {
             new Claim(AppClaimTypes.USER_ID,user.Id.ToString()),
             new Claim(AppClaimTypes.USERNAME,user.Username),
-            new Claim(AppClaimTypes.USER_TYPE,user.UserType.ToString())
+            new Claim(AppClaimTypes.USER_TYPE,user.UserType.ToString()),
+            // [Authorize(Roles = ...)] reads the standard role claim
+            new Claim(ClaimTypes.Role,user.UserType.ToString())
             };
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]!));
